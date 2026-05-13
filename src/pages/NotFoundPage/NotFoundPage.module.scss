@@ -1,0 +1,30 @@
+.notFound {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    max-width: 500px;
+    width: 100%;
+    margin-top: 50px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.title {
+    font-size: 40px;
+    color: var(--color-purple);
+}
+
+.text {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: var(--color-black);
+}
+
+:global(body.dark) .text {
+    color: var(--color-white);
+}
+
+.link {
+    padding: 10px;
+    text-align: center;
+}

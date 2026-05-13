@@ -1,0 +1,114 @@
+
+html,
+body{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: var(--font-primary);
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-black);
+    background-color: var(--color-white);
+}
+
+body.dark{
+    color: var(--color-white);
+    background-color: var(--color-black);
+    
+    .base-input{
+        border: 1px solid var(--color-white);
+        color: var(--color-white);
+
+        &::placeholder {
+            color: #666666;
+            font-weight: 500;
+        }
+
+        &:focus {
+            box-shadow: 0 0 4px 0 var(--color-white);
+        }
+    }
+
+    .empty-text{
+        color: var(--color-white);
+    }
+
+    .loading{
+        color: var(--color-black);
+    }
+}
+
+.container{
+    max-width: 774px;
+    width: 100%;
+    padding-block: 12px;
+    margin: 0 auto;
+}
+
+.wrapper {
+  position: relative;
+  height: 100%;
+  display: block;
+}
+
+.base-input{
+    border: 1px solid var(--color-purple);
+    border-radius: var(--border-radius); 
+    font-size: 16px;
+    outline: none;
+    transition: box-shadow 0.2s;
+    color: var(--color-purple);
+
+    &::placeholder {
+        color: #C3C1E5;
+        font-weight: 500;
+    }
+
+    &:focus {
+        box-shadow: 0 0 4px 0 var(--color-purple);
+    }
+}
+
+.empty-wrapper{
+    display: flex;
+    flex-grow: 1; /* Займе весь вільний простір між хедером і низом */
+    flex-direction: column;
+    justify-content: center; /* Центрує картинку по вертикалі */
+    align-items: center;
+    margin: 0 auto;
+}
+
+.empty-img{
+    margin-bottom: 20px;
+}
+
+.empty-text{
+    font-weight: 400;
+    font-size: 20px;
+    text-transform: capitalize;
+    color: var(--color-black);
+}
+
+.error-message{
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
+    width: 100%;
+}
+.error {
+    text-align: center;
+    margin-top: 50px;
+    color: red;
+    font-size: 18px;
+}
+
+.loading{
+    text-align: center;
+    margin-top: 50px;
+    font-size: 18px;
+    color: var(--color-white);
+}
+

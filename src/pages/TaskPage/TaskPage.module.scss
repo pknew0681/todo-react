@@ -1,0 +1,135 @@
+.task{
+    text-align: center;
+    padding-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.customCheckbox{
+    width: 26px;
+    height: 26px;
+    background-color: transparent;
+    border: 1px solid var(--color-purple);
+    border-radius: 2px;
+    position: relative;
+
+    &::after{
+        position: absolute;
+        content: '';
+        top: 50%;
+        left: 50%;
+        width: 15px;
+        height: 15px;
+        transform: translate(-50%, -50%);
+        background-color: transparent;
+        mask: url('@/shared/assets/img/check.svg') no-repeat center / contain;
+        -webkit-mask: url('@/shared/assets/img/check.svg') no-repeat center / contain;
+    }
+}
+
+.isChecked {
+    background-color: var(--color-purple);
+    &::after {
+        background-color: var(--color-white);
+    }
+}
+
+.title {
+    font-weight: 500;
+    font-size: 28px;
+    text-transform: uppercase;
+}
+
+.notCompleted {
+    font-size: 24px;
+    color: var(--color-purple);
+}
+
+.completed {
+    font-size: 24px;
+    color: var(--color-black);
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+:global(body.dark) .completed {
+    color: var(--color-white);
+}
+
+.wrapper{
+    max-width: 200px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.label{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 17px;
+    &:hover{
+        cursor: pointer;
+    }
+}
+
+.checkbox{
+    position: absolute; 
+    opacity: 0;
+    width: 0; 
+    height: 0;
+}
+
+.action{
+    position: relative;
+    width: 20px;
+    height: 20px;
+
+
+    &::after{
+        position: absolute;
+        content: '';
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: background-color .3s ease-in-out;
+        background-color: #CDCDCD; 
+    }
+
+    &.edit:hover::after {
+        background-color: var(--color-purple);
+    }
+
+    &.delete:hover::after {
+        background-color: #E50000;
+    }
+}
+
+.edit{
+    &::after{
+        width: 13px;
+        height: 13px;
+        mask: url('@/shared/assets/img/edit.svg') no-repeat center / contain;
+        -webkit-mask: url('@/shared/assets/img/edit.svg') no-repeat center / contain;
+    }
+}
+
+.delete{
+    &::after{
+        width: 18px;
+        height: 18px;
+        mask: url('@/shared/assets/img/delete.svg') no-repeat center / contain;
+        -webkit-mask: url('@/shared/assets/img/delete.svg') no-repeat center / contain;
+    }
+}
+
+.actions{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+

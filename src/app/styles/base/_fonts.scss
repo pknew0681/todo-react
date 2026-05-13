@@ -1,0 +1,9 @@
+@use '../mixins/font-face' as *;
+
+$font-primary: 'Kanit';
+$font-secondary: 'Inter';
+
+@include font-woff2($font-primary, '/src/shared/assets/fonts/#{$font-primary}-Regular.woff2', 400, normal);
+@include font-woff2($font-primary, '/src/shared/assets/fonts/#{$font-primary}-Medium.woff2', 500, normal);
+
+@include font-woff2($font-secondary, '/src/shared/assets/fonts/#{$font-secondary}-Regular.woff2', 400, normal);

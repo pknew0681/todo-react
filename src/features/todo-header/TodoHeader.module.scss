@@ -1,0 +1,34 @@
+.search {
+    display: flex;
+    gap: 12px; /* Трохи збільшив відступ */
+    align-items: flex-start; /* Щоб випадаючий список не розтягував весь рядок */
+    justify-content: space-between;
+    min-height: 38px;
+    margin-bottom: 30px;
+}
+
+.searchForm {
+    flex-grow: 1;
+}
+
+.wrapper {
+    position: relative;
+}
+
+.input {
+    width: 100%;
+    height: 38px; /* Фіксуємо висоту як у сусідів */
+    padding: 8px 45px 8px 16px;
+}
+
+.span {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-purple);
+    mask: url('../../shared/assets/img/search.svg') no-repeat center / contain;
+    -webkit-mask: url('../../shared/assets/img/search.svg') no-repeat center / contain;
+}

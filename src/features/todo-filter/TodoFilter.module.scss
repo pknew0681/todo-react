@@ -1,0 +1,61 @@
+.select {
+    position: relative;
+    width: 140px; /* Трохи збільшив для довших слів */
+}
+
+.wrapper {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+}
+
+.text {
+    color: var(--color-white);
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 18px;
+    font-weight: 500;
+    user-select: none;
+}
+
+.arrow {
+    width: 10px;
+    height: 6px;
+    background-color: var(--color-white);
+    mask: url('../../shared/assets/img/arrow-down.svg') no-repeat center / contain;
+    -webkit-mask: url('../../shared/assets/img/arrow-down.svg') no-repeat center / contain;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Клас для відкритого стану */
+.arrow.isOpen  {
+    transform: rotate(180deg);
+}
+
+.options {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    border: 1px solid var(--color-purple);
+    border-radius: 5px;
+    box-shadow: 0 4px 12px #0000001a;
+    display: block; 
+    z-index: 10;
+}
+
+.item {
+    padding: 8px 12px;
+    color: var(--color-purple);
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+
+    &:hover {
+        background-color: #6c63ff1a;
+    }
+    
+    &:not(:last-child) {
+        border-bottom: 1px solid #6c63ff1a;
+    }
+}

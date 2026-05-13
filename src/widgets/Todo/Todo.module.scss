@@ -1,0 +1,16 @@
+.todo {
+    position: relative;
+    padding-top: 40px;
+    padding-bottom: 80px; /* Створюємо постійну "зону безпеки" для кнопки */
+    min-height: 500px;    /* Гарантуємо, що блок не буде надто коротким */
+    display: flex;
+    flex-direction: column;
+}
+
+.title {
+    text-align: center; /* Центруємо текст */
+    margin-bottom: 18px;
+    font-weight: 500;
+    font-size: 26px;
+    text-transform: uppercase;
+}

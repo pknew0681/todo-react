@@ -1,0 +1,166 @@
+
+.label{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 17px;
+    &:hover{
+        cursor: pointer;
+    }
+}
+
+.checkbox{
+    position: absolute; 
+    opacity: 0;
+    width: 0; 
+    height: 0;
+}
+
+.note{
+    font-weight: 500;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: var(--color-black);
+    max-width: 410px;
+
+    mark{
+        background-color: #6c63ff4d;
+        color: inherit;
+        padding: 0 2px;
+        border-radius: 2px;
+    }
+}
+
+:global(body.dark) .note {
+    color: var(--color-white);
+}
+
+.item{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 17px;
+    margin-bottom: 17px;
+
+    &:not(:last-child){
+        border-bottom: 1px solid var(--color-purple);
+    }
+
+    &:hover{
+        cursor: pointer;
+        .action{
+            &::after{
+                background-color: #CDCDCD; 
+            }
+        }
+    }
+}
+
+.item.isChecked{
+    .customCheckbox{
+        background-color: var(--color-purple);
+        &::after{
+            background-color: var(--color-white);
+        }
+    }
+
+    .note {
+        text-decoration: line-through;
+        opacity: 0.6;
+    }
+}
+
+.action{
+    position: relative;
+    width: 20px;
+    height: 20px;
+
+    &::after{
+        position: absolute;
+        content: '';
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: background-color .3s ease-in-out;
+    }
+
+    &.edit:hover::after {
+        background-color: var(--color-purple);
+    }
+
+    &.delete:hover::after {
+        background-color: #E50000;
+    }
+}
+
+.actions{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.edit{
+    &::after{
+        width: 13px;
+        height: 13px;
+        mask: url('../../../../shared/assets/img/edit.svg') no-repeat center / contain;
+        -webkit-mask: url('../../../../shared/assets/img/edit.svg') no-repeat center / contain;
+    }
+}
+
+.delete{
+    &::after{
+        width: 18px;
+        height: 18px;
+        mask: url('../../../../shared/assets/img/delete.svg') no-repeat center / contain;
+        -webkit-mask: url('../../../../shared/assets/img/delete.svg') no-repeat center / contain;
+    }
+}
+
+.customCheckbox{
+    width: 26px;
+    height: 26px;
+    background-color: transparent;
+    border: 1px solid var(--color-purple);
+    border-radius: 2px;
+    position: relative;
+
+    &::after{
+        position: absolute;
+        content: '';
+        top: 50%;
+        left: 50%;
+        width: 15px;
+        height: 15px;
+        transform: translate(-50%, -50%);
+        background-color: transparent;
+        mask: url('../../../../shared/assets/img/check.svg') no-repeat center / contain;
+        -webkit-mask: url('../../../../shared/assets/img/check.svg') no-repeat center / contain;
+    }
+}
+
+.isDissappearing{
+    opacity: 0;
+    translate: 0 -75%;
+    transition-duration: 0.5s;
+    pointer-events: none;
+
+    & ~ .item{
+        translate: 0 calc(100% + 17px);
+        transition-delay: 0.5s;
+        transition-duration: 0.5s;
+        pointer-events: none;
+    }
+}
+
+.isAppearing{
+    animation: appear .5s;
+    pointer-events: none;
+
+    @keyframes appear {
+        from{
+            opacity: 0;
+            translate: 0 -75%;
+        }
+    }
+}
